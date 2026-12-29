@@ -42,14 +42,15 @@ main{padding-block:20px 60px}
 <style>
 html.fora body>*:not(#login){display:none!important}html:not(.fora) #login{display:none}
 .bts{display:flex;gap:10px;justify-content:center;margin-top:12px}.bts #bCt{margin:0}#bSair{background:none;color:#fff;border-color:var(--kk);min-height:44px;font-size:15px;padding:6px 14px}
+#avS{position:fixed;inset:0 0 auto;z-index:50;background:var(--vm);color:#fff;font-weight:700;text-align:center;padding:14px}
 #login{min-height:100vh;background:var(--pt);color:#fff;border-bottom:8px solid var(--kk);padding:48px 20px}
 #login form{max-width:420px;margin:auto;display:grid;gap:16px}#login h1{font-size:clamp(32px,8vw,44px)}#login p{line-height:1.45}
 #login button.en{background:var(--kk);border-color:var(--kk);color:#1f1d1e;min-height:58px;font-size:20px}#login button.lk{color:#fff;justify-self:start}
 #login .mc{display:flex;gap:10px;align-items:center;font-weight:500}#login .mc input{width:24px;min-height:24px;margin:0;flex:none}#lgE:not(:empty){background:#fff;color:#8f1a1f;font-weight:700;padding:12px;border-radius:6px}
 </style>
+<p id="avS" role="alert" hidden>Sua sessão vai encerrar por falta de uso. Toque na tela para continuar.</p>
 <section id="login"><form id="lgF" novalidate><h1>Escolta Deplan IV</h1><p>Controle de conduzidos. Entre com o login que você recebeu do responsável pelo sistema.</p>
 <label>Usuário<input id="lgM" type="text" spellcheck="false" autocomplete="username" autocapitalize="none"></label><label>Senha<input id="lgS" type="password" autocomplete="current-password"></label>
-<label class="mc"><input id="lgC" type="checkbox">Manter conectado neste aparelho. Não marque em computador compartilhado.</label>
 <p id="lgE" role="alert"></p><button class="en" type="submit" id="lgB">Entrar</button><button type="button" class="lk" id="lgR">Esqueci a senha</button></form></section>
 <script>document.documentElement.classList.add('fora')</script>
 <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js"></script>
@@ -60,15 +61,20 @@ html.fora body>*:not(#login){display:none!important}html:not(.fora) #login{displ
 // Login e banco de dados (Firebase). Os dados abaixo só identificam o projeto; quem protege os registros são o login e as regras do banco.
 const e=i=>document.getElementById(i),diz=t=>{e('lgE').textContent=t};let abre;const pronto=new Promise(r=>{abre=r});
 const ER={'auth/invalid-email':'Confira o usuário digitado. Não use espaço nem acento.','auth/too-many-requests':'Muitas tentativas. Espere alguns minutos e tente de novo.','auth/network-request-failed':'Sem conexão. Verifique a internet.','auth/user-disabled':'Este login foi desativado.'},msg=x=>ER[x?.code]||'Usuário ou senha incorretos.';
-const cx=m=>m.includes('@')?m:m.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s]/g,'')+'@escolta-deplan-iv.github.io';let A=null;
+const cx=m=>m.includes('@')?m:m.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s]/g,'')+'@escolta-deplan-iv.github.io';const LIM=5*6e4,uso=()=>{try{localStorage.setItem('uso',Date.now())}catch{}},parado=()=>{try{return Date.now()-(+localStorage.getItem('uso')||0)}catch{return 0}},FIM='Sessão encerrada após 5 minutos sem uso. Entre de novo.',limpa=()=>{try{localStorage.removeItem('plantonista')}catch{}};let A=null;
 if(!window.firebase)diz('Não consegui carregar o sistema. Verifique a internet e recarregue a página.');
 else{firebase.initializeApp({apiKey:'AIzaSyDK3oOWf7aPwfQopsrObfb95lFn6H7zZwA',authDomain:'escolta-deplan-4.firebaseapp.com',projectId:'escolta-deplan-4',messagingSenderId:'1003915514134',appId:'1:1003915514134:web:21ecfab49b87eb976f8037'});
  A=firebase.auth();A.languageCode='pt-BR';const D=firebase.firestore();D.settings({ignoreUndefinedProperties:true,merge:true});let dentro=false;
- A.onAuthStateChanged(u=>{if(u){dentro=true;document.documentElement.classList.remove('fora');abre(D)}else if(dentro)location.reload()})}
+ try{if(sessionStorage.getItem('fim')){sessionStorage.removeItem('fim');diz(FIM)}}catch{}
+ let saindo=false;const encerra=()=>{try{sessionStorage.setItem('fim',1)}catch{}limpa();A.signOut()};
+ const vigia=()=>{if(!dentro||saindo)return;const p=parado();e('avS').hidden=p<LIM-3e4;if(p>=LIM){saindo=true;document.documentElement.classList.add('fora');encerra()}};
+ setInterval(vigia,2000);document.addEventListener('visibilitychange',vigia);let ul=0;
+ for(const k of ['pointerdown','keydown','wheel','touchmove'])addEventListener(k,()=>{if(dentro&&parado()<LIM&&Date.now()-ul>1000){ul=Date.now();uso();e('avS').hidden=true}},{passive:true,capture:true});
+ let primeira=true;A.onAuthStateChanged(u=>{const volta=primeira;primeira=false;if(u&&volta&&parado()>=LIM){diz(FIM);limpa();A.signOut();return}if(u){uso();dentro=true;document.documentElement.classList.remove('fora');abre(D)}else if(dentro)location.reload()})}
 e('lgF').addEventListener('submit',async v=>{v.preventDefault();if(!A)return;const m=e('lgM').value.trim(),s=e('lgS').value;if(!m||!s)return diz('Preencha usuário e senha.');diz('');e('lgB').disabled=true;
- try{await A.setPersistence(firebase.auth.Auth.Persistence[e('lgC').checked?'LOCAL':'SESSION']);await A.signInWithEmailAndPassword(cx(m),s);e('lgS').value=''}catch(x){diz(msg(x))}e('lgB').disabled=false});
+ try{uso();await A.signInWithEmailAndPassword(cx(m),s);e('lgS').value=''}catch(x){diz(msg(x))}e('lgB').disabled=false});
 e('lgR').addEventListener('click',async()=>{if(!A)return;const m=e('lgM').value.trim();if(!m.includes('@'))return diz('Peça uma senha nova ao responsável pelo sistema.');try{await A.sendPasswordResetEmail(m);diz('Se este e-mail tiver login, você vai receber um link para trocar a senha.')}catch(x){diz(ER[x?.code]||'Não consegui enviar o link. Tente de novo.')}});
-document.addEventListener('click',v=>{if(v.target.id==='bSair'){try{localStorage.removeItem('plantonista')}catch{}A?.signOut()}});
+document.addEventListener('click',v=>{if(v.target.id==='bSair'){limpa();A?.signOut()}});
 const baixa={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}};
 window.claude={use:async n=>n==='db'?pronto:n==='downloads'?baixa:null};
 }
