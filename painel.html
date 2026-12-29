@@ -60,7 +60,7 @@ html.fora body>*:not(#login){display:none!important}html:not(.fora) #login{displ
 // Login e banco de dados (Firebase). Os dados abaixo só identificam o projeto; quem protege os registros são o login e as regras do banco.
 const e=i=>document.getElementById(i),diz=t=>{e('lgE').textContent=t};let abre;const pronto=new Promise(r=>{abre=r});
 const ER={'auth/invalid-email':'Confira o usuário digitado. Não use espaço nem acento.','auth/too-many-requests':'Muitas tentativas. Espere alguns minutos e tente de novo.','auth/network-request-failed':'Sem conexão. Verifique a internet.','auth/user-disabled':'Este login foi desativado.'},msg=x=>ER[x?.code]||'Usuário ou senha incorretos.';
-const cx=m=>m.includes('@')?m:m.toLowerCase()+'@escolta-deplan-iv.github.io';let A=null;
+const cx=m=>m.includes('@')?m:m.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s]/g,'')+'@escolta-deplan-iv.github.io';let A=null;
 if(!window.firebase)diz('Não consegui carregar o sistema. Verifique a internet e recarregue a página.');
 else{firebase.initializeApp({apiKey:'AIzaSyDK3oOWf7aPwfQopsrObfb95lFn6H7zZwA',authDomain:'escolta-deplan-4.firebaseapp.com',projectId:'escolta-deplan-4',messagingSenderId:'1003915514134',appId:'1:1003915514134:web:21ecfab49b87eb976f8037'});
  A=firebase.auth();A.languageCode='pt-BR';const D=firebase.firestore();D.settings({ignoreUndefinedProperties:true,merge:true});let dentro=false;
