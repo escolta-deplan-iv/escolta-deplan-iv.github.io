@@ -68,7 +68,7 @@ html:not(.fora) #home{display:flex;flex-direction:column;flex:1}
 .aviso{margin:24px 0 0;padding:14px 16px;background:var(--claro);border-radius:6px}
 .sair{margin:18px 0 0;text-align:center}
 .sair button{min-height:48px;border:2px solid var(--caqui);background:none;color:var(--preto);border-radius:8px;padding:8px 22px;font:inherit;font-weight:700;cursor:pointer}
-</style>
+#btInst{position:fixed;top:10px;right:10px;z-index:99999;align-items:center;gap:7px;background:#c0392b;color:#fff;border:0;border-radius:9px;padding:9px 14px;font:700 14px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}#btInst:active{transform:translateY(1px)}#iosHelp{display:none;position:fixed;top:54px;left:10px;right:10px;max-width:330px;margin:0 auto;z-index:99999;background:#201b16;color:#e7decd;border:1px solid #4a4030;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5;text-align:left}#iosHelp b{color:#fff}</style>
 </head>
 <body>
 <p id="avS" role="alert" hidden>Sua sessão vai encerrar por falta de uso. Toque na tela para continuar.</p>
@@ -116,5 +116,5 @@ e('bSair').addEventListener('click',()=>{limpa();if(A)A.signOut()});
 })();
 </script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
-</body>
+<button id="btInst" type="button" style="display:none">📲 Instalar app</button><div id="iosHelp"></div><script>(function(){var dp=null,b=document.getElementById("btInst"),h=document.getElementById("iosHelp");if(!b)return;var st=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);if(st)return;b.style.display="inline-flex";window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;b.style.display="inline-flex";});window.addEventListener("appinstalled",function(){b.style.display="none";h.style.display="none";});b.addEventListener("click",async function(){if(dp){dp.prompt();try{await dp.userChoice;}catch(_){}dp=null;return;}if(ios){h.innerHTML="<b>No iPhone:</b> toque no botão Compartilhar (quadrado com seta) e escolha <b>Adicionar à Tela de Início</b>.";h.style.display="block";setTimeout(function(){h.style.display="none";},9000);return;}h.innerHTML="<b>Para instalar:</b> abra o menu do navegador e toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.";h.style.display="block";setTimeout(function(){h.style.display="none";},9000);});})();</script></body>
 </html>
