@@ -43,21 +43,38 @@ main{padding-block:20px 60px}
 html.fora body>*:not(#login){display:none!important}html:not(.fora) #login{display:none}
 .bts{display:flex;gap:10px;justify-content:center;margin-top:12px}.bts #bCt{margin:0}#bSair{background:none;color:#fff;border-color:var(--kk);min-height:44px;font-size:15px;padding:6px 14px}
 #avS{position:fixed;inset:0 0 auto;z-index:50;background:var(--vm);color:#fff;font-weight:700;text-align:center;padding:14px}
-#login{color-scheme:light;min-height:100vh;background:#f1eee8;color:#000}#login .lh{background:#000;color:#fff}
-#login .lt{max-width:860px;margin:auto;padding:26px 20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:center}#login .lt img{height:clamp(84px,19vw,132px);width:auto;flex:none}
-#login h1{font-size:clamp(25px,6vw,46px);text-transform:uppercase}#login .lt p{margin-top:6px;color:#d9d2c1;font-weight:700}
+#login{color-scheme:dark;min-height:100vh;background:#14110e;color:#f1eee8}
+#login .lh{background:#000;color:#fff}
+#login .lt{max-width:860px;margin:auto;padding:26px 20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:center}
+#login .lt img{height:clamp(84px,19vw,132px);width:auto;flex:none}
+#login h1{font-size:clamp(25px,6vw,46px);text-transform:uppercase}
+#login .lt p{margin-top:6px;color:#d9d2c1;font-weight:700}
 #login .lf{height:16px;background:repeating-linear-gradient(118deg,#a08f63 0 26px,#000 26px 32px,#a08f63 32px 38px,#000 38px 78px)}
-#login form{width:min(440px,calc(100% - 32px));margin:32px auto;padding:26px 22px;display:grid;gap:18px;background:#fff;border:1px solid #d9d2c1;border-top:8px solid #a08f63;border-radius:8px}
-#login h2{font-size:26px}#login input{background:#fff;color:#000;border-color:#373435;min-height:54px;font-size:18px}#login .sn{position:relative;display:block;margin-top:4px}#login .sn input{margin:0;padding-right:104px}
-#login #lgV{position:absolute;right:5px;top:5px;min-height:44px;padding:4px 12px;border:0;background:#f1eee8;color:#000;font-size:15px}#login .en{background:#000;border-color:#000;color:#fff;min-height:60px;font-size:20px}#login .lk{color:#000;justify-self:center}
-#login .nt{background:#f1eee8;border-radius:6px;padding:12px 14px;font-size:16px;line-height:1.4}#login .pe{max-width:440px;margin:0 auto;padding:0 20px 32px;text-align:center;font-size:15px;color:#373435}#lgE:not(:empty){background:#ab2328;color:#fff;font-weight:700;padding:12px 14px;border-radius:6px}
+#login form{width:min(430px,calc(100% - 32px));margin:42px auto 8px;display:grid;gap:16px}
+#login h2{font-size:24px;font-weight:800;margin-bottom:2px;color:#fff}
+#login .fd{display:flex;align-items:center;gap:10px;background:#241f1a;border:1.5px solid #4a4034;border-radius:10px;padding:0 10px 0 12px}
+#login .fd:focus-within{border-color:#a08f63}
+#login .fd .ic{width:22px;height:22px;flex:none;color:#a08f63;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#login .fd input{flex:1;min-width:0;background:none;border:0;color:#f1eee8;min-height:56px;font-size:18px;padding:0}
+#login .fd input::placeholder{color:#8f867a}
+#login .fd input:-webkit-autofill{-webkit-text-fill-color:#f1eee8;transition:background-color 9999s}
+#login #lgV{flex:none;background:none;border:0;color:#cdbf9f;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;cursor:pointer}
+#login #lgV svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#login .br{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+#login .en{background:#a08f63;border:0;color:#14110e;min-height:54px;padding:0 32px;border-radius:27px;font-size:18px;font-weight:800;cursor:pointer}
+#login .lk{background:none;border:0;color:#cdbf9f;text-decoration:underline;min-height:44px;font-size:16px;margin-left:auto;cursor:pointer}
+#login .nt{background:#241f1a;border:1px solid #4a4034;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.4;color:#d9d2c1}
+#login .pe{max-width:430px;margin:18px auto 0;padding:0 20px 36px;text-align:center;font-size:14px;color:#8f867a}
+#lgE:not(:empty){background:#ab2328;color:#fff;font-weight:700;padding:12px 14px;border-radius:8px}
 </style>
 <p id="avS" role="alert" hidden>Sua sessão vai encerrar por falta de uso. Toque na tela para continuar.</p>
 <section id="login"><div class="lh"><div class="lt"><img alt="Escudo da Polícia Militar de Minas Gerais"><div><h1>Escolta Deplan IV</h1><p>Controle de conduzidos</p></div><img alt="Escudo do 34º BPM"></div><div class="lf"></div></div>
 <form id="lgF" novalidate><h2>Entrar no sistema</h2>
-<label>Usuário<input id="lgM" type="text" spellcheck="false" autocomplete="username" autocapitalize="none"></label><label for="lgS">Senha<span class="sn"><input id="lgS" type="password" autocomplete="current-password"><button type="button" id="lgV" aria-controls="lgS">Mostrar</button></span></label>
+<div class="fd"><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><input id="lgM" type="text" placeholder="Usuário" aria-label="Usuário" spellcheck="false" autocomplete="username" autocapitalize="none"></div>
+<div class="fd"><svg viewBox="0 0 24 24" class="ic"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="lgS" type="password" placeholder="Senha" aria-label="Senha" autocomplete="current-password"><button type="button" id="lgV" aria-label="Mostrar senha" aria-controls="lgS"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <p class="nt"><b>Use a senha do plantão.</b> Não digite aqui sua senha da intranet.</p>
-<p id="lgE" role="alert"></p><button class="en" type="submit" id="lgB">Entrar</button><button type="button" class="lk" id="lgR">Esqueci a senha</button></form>
+<p id="lgE" role="alert"></p>
+<div class="br"><button class="en" type="submit" id="lgB">Entrar</button><button type="button" class="lk" id="lgR">Esqueci minha senha</button></div></form>
 <p class="pe">Versão de teste, para uso interno. Não é um canal oficial da PMMG.</p></section>
 <script>document.documentElement.classList.add('fora')</script>
 <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js"></script>
@@ -82,7 +99,7 @@ e('lgF').addEventListener('submit',async v=>{v.preventDefault();if(!A)return;con
  try{uso();await A.signInWithEmailAndPassword(cx(m),s);e('lgS').value=''}catch(x){diz(msg(x))}e('lgB').disabled=false});
 e('lgR').addEventListener('click',async()=>{if(!A)return;const m=e('lgM').value.trim();if(!m.includes('@'))return diz('Peça uma senha nova ao responsável pelo sistema.');try{await A.sendPasswordResetEmail(m);diz('Se este e-mail tiver login, você vai receber um link para trocar a senha.')}catch(x){diz(ER[x?.code]||'Não consegui enviar o link. Tente de novo.')}});
 document.addEventListener('click',v=>{if(v.target.id==='bSair'){limpa();A?.signOut()}});
-e('lgV').addEventListener('click',()=>{const v=e('lgS').type==='password';e('lgS').type=v?'text':'password';e('lgV').textContent=v?'Ocultar':'Mostrar'});
+const EYE='<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';const EYEOFF='<svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 10.6a3 3 0 0 0 4.2 4.2"/><path d="M9.9 4.6A10 10 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3 3.8"/><path d="M6.6 6.6A18 18 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 3.5-.6"/></svg>';e('lgV').addEventListener('click',()=>{const v=e('lgS').type==='password';e('lgS').type=v?'text':'password';e('lgV').innerHTML=v?EYEOFF:EYE;e('lgV').setAttribute('aria-label',v?'Ocultar senha':'Mostrar senha')});
 addEventListener('DOMContentLoaded',()=>{const o=document.querySelectorAll('.esd');document.querySelectorAll('#login .lt img').forEach((i,n)=>{if(o[n])i.src=o[n].src})});
 const baixa={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}};
 window.claude={use:async n=>n==='db'?pronto:n==='downloads'?baixa:null};
